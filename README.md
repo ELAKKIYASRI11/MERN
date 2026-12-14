@@ -177,19 +177,18 @@ npm run build:client
 ![Admin Escalations Dashboard](docs/screenshots/04-admin-escalations.png)
 
 ---
-
 ## AI Development Experience (Code0)
 
 I used the Code0 VS Code extension (`frigga.code0`) during development to explore the repo, review logic, and plan changes. I treated its output as a starting point and checked every change myself before keeping it.
 
 ### Activity 1: Slot Conflict & Atomic Booking Review
-- **How Code0 Helped**: I asked Code0 to [review my booking controller for race conditions / explain how overlapping slots could be double-booked]. It [suggested using an atomic `findOneAndUpdate` with a status condition / pointed out X].
-- **What I Independently Verified**: I [booked the same slot from two browser sessions / sent parallel requests in Postman] to confirm only one booking succeeded, and I checked that the overlap query rejects partially overlapping time ranges.
+- **How Code0 Helped**: I asked Code0 to review my booking controller for race conditions. It suggested using an atomic `findOneAndUpdate` with a status condition (`isBooked: false`) so a slot can only be claimed once.
+- **What I Independently Verified**: I sent parallel booking requests for the same slot in Postman to confirm only one booking succeeded, and I checked that the overlap query rejects partially overlapping time ranges.
 
 ### Activity 2: 48-Hour Escalation Service & Cron Setup
-- **How Code0 Helped**: I asked Code0 to [explain / review] my `runEscalationCheck` function and the cron schedule that flags pending appointments older than 48 hours.
-- **What I Independently Verified**: I tested `runEscalationCheck` by [creating appointments with backdated timestamps / lowering the threshold temporarily]. I also checked how Mongoose handles `createdAt` immutability so that backdating wouldn't corrupt real data.
+- **How Code0 Helped**: I asked Code0 to review my `runEscalationCheck` function and the cron schedule that flags pending appointments older than 48 hours.
+- **What I Independently Verified**: I tested `runEscalationCheck` by creating appointments with backdated timestamps and by temporarily lowering the threshold. I also checked how Mongoose handles `createdAt` immutability so that backdating wouldn't corrupt real data.
 
 ### Activity 3: React Dashboard Component Refactoring / Validation
-- **How Code0 Helped**: I asked Code0 to [refactor the dashboard component / suggest form validation for the booking form].
-- **What I Independently Verified**: I tested the Student, Staff, and Admin flows in the browser, including [empty inputs, expired slots, wrong-role access].
+- **How Code0 Helped**: I asked Code0 to suggest form validation for the booking form.
+- **What I Independently Verified**: I tested the Student, Faculty, and Admin flows in the browser, including empty inputs, expired slots, and wrong-role access.
