@@ -163,7 +163,18 @@ npm run build:client
 ---
 
 ## Screenshots / Demonstration
-> *Add screenshots or a short screen-recording GIF/link of the Student Booking flow, Faculty Slot Manager, and Admin 48-Hour Escalation Dashboard before final submission.*
+
+### Landing Page
+![Landing Page](docs/screenshots/01-landing.png)
+
+### Student Portal – Faculty Search & Booking
+![Student Portal](docs/screenshots/02-student-portal.png)
+
+### Faculty Dashboard – Requests, Reviews & Ratings
+![Faculty Dashboard](docs/screenshots/03-faculty-dashboard.png)
+
+### Administrator Command Center – Automated 48-Hour Escalations
+![Admin Escalations Dashboard](docs/screenshots/04-admin-escalations.png)
 
 ---
 
