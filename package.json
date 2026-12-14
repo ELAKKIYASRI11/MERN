@@ -1,0 +1,14 @@
+{
+  "name": "staff-appointment-booking-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MERN Stack Staff Appointment Booking Portal for higher education institutions",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "seed": "npm --prefix server run seed",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "test:server": "npm --prefix server test",
+    "build:client": "npm --prefix client run build"
+  }
+}
